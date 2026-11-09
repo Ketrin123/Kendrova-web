@@ -3,33 +3,166 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moje portfólio — začiatok</title>
-  <!-- Vzhľad stránky je v samostatnom súbore styles.css (vrstva CSS) -->
+  <meta name="theme-color" content="#f5dad6">
+  <meta name="description" content="Vintage torty na mieru z cukrárne MŇAM v Prešove.">
+  <title>MŇAM — Vintage torty na mieru</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="#domov" aria-label="MŇAM, domov">MŇAM</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Otvoriť navigáciu">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Hlavná navigácia">
+      <a href="#domov">Domov</a>
+      <a href="#ponuka">Ponuka</a>
+      <a href="#terminy">Cenník</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <form class="site-search" role="search">
+      <label class="visually-hidden" for="site-search-input">Hľadať na stránke</label>
+      <input id="site-search-input" type="search" placeholder="Hľadať">
+      <button type="submit" aria-label="Vyhľadať">⌕</button>
+    </form>
+  </header>
 
-  <main class="uvitanie">
-    <div class="emoji">👋</div>
-    <h1>Tu vznikne moje portfólio</h1>
-    <p class="podtext">
-      Toto je štartová stránka kurzu <strong>Tvorba webstránok</strong>.
-      Odteraz ju budeš meniť ty — s pomocou AI asistenta.
-    </p>
+  <main>
+    <section class="hero" id="domov" aria-labelledby="hero-title">
+      <h1 id="hero-title">Vintage torty pre vaše<br>najsladšie momenty</h1>
+      <div class="photo-crop hero-photo" aria-hidden="true">
+        <img src="img/hero.png" alt="">
+      </div>
+      <a class="button button-primary hero-button" href="#terminy">Objednať</a>
 
-    <div class="karta">
-      <p class="karta-nadpis">Ako začať:</p>
-      <ol>
-        <li>Otvor <strong>Copilot Chat</strong> (ikona Copilota vpravo) — sem píšeš, čo chceš vytvoriť.</li>
-        <li>Tento súbor <code>index.html</code> si pozri v <strong>živom náhľade</strong>: pravý klik naň → <em>Show Preview</em>.</li>
-        <li>Choď na <strong>Blok 7</strong> kurzu a postupuj podľa neho.</li>
-      </ol>
-    </div>
+      <aside class="availability" id="terminy" aria-labelledby="availability-title">
+        <div class="availability-heading">
+          <div>
+            <p class="eyebrow">Naplánujte si sladký deň</p>
+            <h2 id="availability-title">Najbližšie voľné termíny</h2>
+          </div>
+          <div class="calendar-controls" aria-label="Zmeniť mesiac">
+            <button type="button" class="calendar-step" data-month-step="-1" aria-label="Predchádzajúci mesiac">←</button>
+            <p class="calendar-month" aria-live="polite"></p>
+            <button type="button" class="calendar-step" data-month-step="1" aria-label="Nasledujúci mesiac">→</button>
+          </div>
+        </div>
+        <div class="calendar" aria-label="Orientačný kalendár voľných termínov">
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Po</span><span>Ut</span><span>St</span><span>Št</span><span>Pi</span><span>So</span><span>Ne</span>
+          </div>
+          <div class="calendar-days" role="group" aria-label="Dni v mesiaci"></div>
+        </div>
+        <p class="calendar-note">Termín je orientačný; záväzne ho potvrdíme po odoslaní objednávky.</p>
+        <p class="calendar-selection" aria-live="polite">Vyberte si zvýraznený dátum.</p>
+      </aside>
+    </section>
 
-    <p class="poznamka">
-      Keď spravíš prvú zmenu, tento text pokojne zmaž — je len na úvod.
-    </p>
+    <section class="story section-dark" aria-labelledby="story-title">
+      <div class="story-inner content-width">
+        <div class="photo-crop story-photo" aria-hidden="true">
+          <img src="img/omne.png" alt="">
+        </div>
+        <div class="story-copy">
+          <h2 id="story-title">Vitajte v cukrárni MŇAM</h2>
+          <h3>O nás s láskou tvoríme</h3>
+          <p>Každú tortu pripravujeme ručne, s citom pre detail a chuť, na ktorú sa nezabúda. Pre vaše oslavy, svadby aj malé sladké radosti.</p>
+          <a class="text-link" href="#kontakt">Spoznajte nás <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer" id="ponuka" aria-labelledby="offer-title">
+      <div class="offer-stage">
+        <img class="offer-photo offer-photo-small" src="img/ponukame1.png" alt="Tri farebné tortičky s kvetinovým zdobením">
+        <img class="offer-photo offer-photo-wedding" src="img/ponukame2.png" alt="Poschodová svadobná torta zdobená čerešňami">
+        <img class="offer-photo offer-photo-vintage" src="img/ponukame3.png" alt="Tri vintage torty na saténovej látke">
+        <img class="offer-photo offer-photo-bento" src="img/ponukame4.png" alt="Malá okrúhla bento tortička s čerešňami">
+        <div class="offer-content">
+          <p class="offer-kicker">Ponúkame</p>
+          <div class="offer-categories" id="offer-title">
+            <h2>Svadobné torty</h2>
+            <h2>Klasické vintage torty</h2>
+            <h2>Bento tortičky</h2>
+          </div>
+          <a class="button button-dark offer-button" href="#terminy">
+            Pozrieť ponuku
+            <span class="offer-badge" aria-hidden="true">ϟ</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" aria-labelledby="gallery-title">
+      <div class="content-width">
+        <h2 id="gallery-title">To najlepšie z našej tvorby</h2>
+        <div class="gallery-row">
+          <button class="gallery-control" type="button" data-gallery-step="-1" aria-label="Predchádzajúce torty">←</button>
+          <div class="gallery-track" aria-live="polite">
+            <figure class="gallery-item"><div class="photo-crop gallery-photo" aria-hidden="true"><img src="img/ukazka1.png" alt=""></div><figcaption>Vintage torty</figcaption></figure>
+            <figure class="gallery-item"><div class="photo-crop gallery-photo" aria-hidden="true"><img src="img/ukazka2.png" alt=""></div><figcaption>Torty na oslavu</figcaption></figure>
+            <figure class="gallery-item"><div class="photo-crop gallery-photo" aria-hidden="true"><img src="img/ukazka3.png" alt=""></div><figcaption>Sladké detaily</figcaption></figure>
+          </div>
+          <button class="gallery-control" type="button" data-gallery-step="1" aria-label="Ďalšie torty">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps section-dark" aria-labelledby="steps-title">
+      <div class="content-width">
+        <h2 id="steps-title">Iba štyri kroky od vašej sladkej objednávky</h2>
+        <ol class="steps-grid">
+          <li><span class="step-icon" aria-hidden="true">01</span><h3>Vyberte si tortu</h3><p>Prezrite si možnosti a rozhodnite sa, čo vám chutí.</p></li>
+          <li><span class="step-icon" aria-hidden="true">02</span><h3>Zvoľte si termín</h3><p>Vyberte dostupný deň a spôsob prevzatia.</p></li>
+          <li><span class="step-icon" aria-hidden="true">03</span><h3>Dohodneme detaily</h3><p>Spoločne doladíme príchuť, veľkosť aj zdobenie.</p></li>
+          <li><span class="step-icon" aria-hidden="true">04</span><h3>Užite si oslavu</h3><p>Vaša torta bude pripravená na sladký okamih.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="advice" aria-labelledby="advice-title">
+      <div class="photo-crop advice-photo" aria-hidden="true"><img src="img/ponukaobjednat.png" alt=""></div>
+      <div class="advice-overlay"></div>
+      <div class="advice-copy">
+        <h2 id="advice-title">Potrebujete pomôcť s prípravou torty?</h2>
+        <p>Nie ste si istí veľkosťou, príchuťou alebo zdobením? Ozvite sa nám a spoločne nájdeme tú pravú tortu pre vašu príležitosť.</p>
+        <a class="button button-light" href="#kontakt">Kontaktujte nás</a>
+      </div>
+    </section>
+
+    <section class="visit" id="kontakt" aria-labelledby="visit-title">
+      <p class="eyebrow">Ešte stále si u nás</p>
+      <h2 id="visit-title">Alebo si ju u nás<br>vyzdvihnite osobne</h2>
+      <p>Radi vás privítame v našej cukrárni v Prešove.</p>
+      <p class="address"><span aria-hidden="true">⌖</span> Vymyslená 3, Prešov</p>
+      <a class="button button-dark" href="#terminy">Rezervovať termín</a>
+    </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-inner content-width">
+      <div class="footer-brand">
+        <a class="brand" href="#domov">MŇAM</a>
+        <p>Vintage torty<br>na tie najsladšie chvíle.</p>
+      </div>
+      <div class="footer-column">
+        <h2>Adresa</h2>
+        <p>Vymyslená 3<br>Prešov</p>
+      </div>
+      <div class="footer-column">
+        <h2>Otváracie hodiny</h2>
+        <p>Po dohode<br>podľa objednávok</p>
+      </div>
+      <nav class="footer-column footer-links" aria-label="Odkazy v päte">
+        <h2>Menu</h2>
+        <a href="#domov">Domov</a>
+        <a href="#ponuka">Ponuka</a>
+        <a href="#terminy">Cenník</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+    <p class="copyright">© <span id="current-year"></span> Cukráreň MŇAM</p>
+  </footer>
 </body>
 </html>
