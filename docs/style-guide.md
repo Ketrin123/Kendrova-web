@@ -1,24 +1,21 @@
 # Dizajnový sprievodca
 
-Táto referencia vychádza zo screenshotu webu cukrárne MŇAM. Uvedené farby sú približné odhady zo screenshotu; presné hodnoty ani pôvodné názvy písiem nie sú známe.
+Táto referencia vychádza zo screenshotu webu cukrárne MŇAM. Používaj iba farby uvedené v palete nižšie.
 
 ## Vizuálny smer
 
-Romantický vintage štýl cukrárne: výrazná typografia s historizujúcim nádychom, jemné ružové pozadie, sýta čerešňová červená a tmavá bordová. Fotografie tort a čerešní sú hlavnou vizuálnou atrakciou. Celok pôsobí slávnostne, žensky a nostalgicky, no vďaka jednoduchému rozloženiu zostáva prehľadný.
+Romantický vintage štýl cukrárne: výrazná typografia s historizujúcim nádychom, ružové a bordové plochy. Fotografie tort a čerešní sú hlavnou vizuálnou atrakciou. Celok pôsobí slávnostne, žensky a nostalgicky, no vďaka jednoduchému rozloženiu zostáva prehľadný.
 
 ## Farebná paleta
 
-| Použitie | Odhad farby | Približný HEX |
+| Použitie | Farba | HEX |
 | --- | --- | --- |
-| Hlavné pozadie a svetlé plochy | svetlá púdrová ružová | `#F5DAD6` |
-| Sekundárne ružové akcenty | jemná cukríková ružová | `#F3A5A5` |
-| Veľká tmavá plocha a výrazný text | hlboká bordová | `#690500` |
-| Odkazy a drobné zvýraznenia | tlmená malinová | `#D86B70` |
-| Čerešne na fotografiách | sýta červená | `#F3211B` |
-| Krémové detaily | teplá slonovinová | `#FFF8E9` |
-| Bežný tmavý text | takmer čierna bordová | `#3B100E` |
+| Ružové plochy a akcenty | ružová | `#F5BABA` |
+| Bordové plochy, text a obrysy | bordová | `#570301` |
+| Hlavička a päta | teplá béžovoružová | `#EFE1DC` |
+| Biele plochy a text na tmavom pozadí | biela | `#FFFFFF` |
 
-Tmavú bordovú používaj ako dominantný kontrast k svetloružovým plochám. Sýtu červenú a krémovú nechaj najmä na fotografiách a malých akcentoch, aby stránka nepôsobila príliš krikľavo.
+Nepoužívaj ďalšie farby. Priehľadné okraje a prekrytia môžu byť vytvorené z uvedených farieb s priehľadnosťou.
 
 ## Typografia
 
@@ -30,22 +27,24 @@ Rozdelenie fontov:
 - **Caveat** používaj iba na krátke akcenty a prednadpisy, napríklad „Portfólio“ alebo „Ponúkame“. Nepoužívaj ho na odseky ani dôležité pokyny.
 - **Montserrat** používaj na bežné texty, menšie nadpisy, navigáciu, pätu aj všetky tlačidlá. Jeho jednoduchý tvar pomáha čitateľnosti a odlišuje ovládacie prvky od dekoratívnych nadpisov.
 
-Čitateľnosť má prednosť pred drobnými popiskami. Odporúčaná typografická mierka:
+Čitateľnosť a jednotnosť majú prednosť pred drobnými popiskami. Rovnaké úrovne nadpisov a bežné texty používajú rovnakú veľkosť na celej stránke; nemenia sa podľa sekcie ani zariadenia, s výnimkou uvedeného responzívneho zmenšenia.
 
 | Prvok | Veľkosť |
 | --- | --- |
-| Bežný text a popisy | 16 px (1 rem), riadkovanie 1,5–1,65 |
-| Sekundárny text, navigácia a päta | 14 px (0,875 rem) minimum |
-| Tlačidlá a interaktívne prvky | 16 px; klikateľná plocha aspoň 44 × 44 px |
-| Menší nadpis | 20–24 px |
-| Nadpis sekcie | 28–36 px |
-| Hlavný nadpis | 36–56 px, responzívne zmenšený na mobile, nikdy pod 28 px |
+| Bežný text, popisy a text v päte | 16 px, riadkovanie 1,5–1,65 |
+| Navigácia a pomocné ovládacie texty | 14 px |
+| Tlačidlá | 16 px; klikateľná plocha aspoň 44 × 44 px |
+| Menší nadpis | 18 px |
+| Nadpisy kategórií ponuky | 24 px, na mobile 22 px |
+| Nadpisy sekcií | 28–32 px, jednotne pre všetky sekcie |
+| Hlavný nadpis | 36–52 px, responzívne zmenšený na mobile, nikdy pod 28 px |
+| Dekoratívny prednadpis | 22 px |
 
 Text menší než 14 px nepoužívaj na obsah, ktorý treba čítať alebo ovládať. Fonty zadaj cez CSS `font-family` s lokálnymi systémovými náhradami (serif pre Playfair Display, kurzívny/ručný rez pre Caveat, bezpätkové písmo pre Montserrat). Nevyžaduj načítanie fontov z internetu; všetky texty musia zachovať slovenskú diakritiku aj pri použití náhradného písma.
 
 ## Tlačidlá a odkazy
 
-Hlavné tlačidlo „Objednať“ je široké a horizontálne centrované. Má svetloružovú výplň, tmavý tenký obrys a výrazne zaoblené konce; text používa Montserrat s veľkosťou aspoň 16 px. Zachovaj jasný kontrast a klikateľnú plochu aspoň 44 × 44 px. Navigačné odkazy používajú Montserrat a majú aspoň 14 px; aktuálna položka môže byť zvýraznená ružovou.
+Všetky hlavné akčné tlačidlá používajú jednotný tvar a typografiu: Montserrat 16 px, tučné písmo, výška aspoň 44 px a výrazne zaoblené konce. Tlačidlo pri hero sekcii a v sekcii ponuky majú šírku 220 px; ostatné hlavné tlačidlá majú šírku 260 px. Na úzkych obrazovkách sa šírka môže zmenšiť tak, aby tlačidlo ostalo vnútri displeja. Výplň tlačidiel používa iba ružovú alebo bordovú farbu; pri prejdení kurzorom si tieto farby vzájomne vymení a zobrazí sa tenký bordový obrys. V základnom stave tlačidlá obrys nemajú. Text zostáva kontrastný: bordový na ružovom pozadí a ružový na bordovom. Ikonové ovládacie prvky, ako šípky galérie či vyhľadávanie, si ponechávajú vlastný kompaktný štýl, ale musia mať jasný stav pri prechode myšou a viditeľné zameranie. Navigačné odkazy používajú Montserrat a majú aspoň 14 px; aktuálna položka môže byť zvýraznená ružovou.
 
 ## Rozloženie a obrazový štýl
 
