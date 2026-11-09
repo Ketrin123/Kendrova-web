@@ -24,7 +24,7 @@ Tmavú bordovú používaj ako dominantný kontrast k svetloružovým plochám. 
 
 Typografia kombinuje jemný redakčný serif s rukopisným akcentom a čistým bezpätkovým písmom. Hlavný nadpis je centrovaný a vysádzaný elegantným, kontrastným pätkovým písmom s jemnejšou kresbou; dôležité slovo alebo krátka fráza sa zvýrazňuje kurzívnym písmom pripomínajúcim rukopis. Farby textu zostávajú v doterajšej palete, najmä v bordových odtieňoch. Rukopis používaj striedmo, iba ako akcent, nie na dlhý text.
 
-Navigácia je veľmi drobná, bezpätková, verzálková a s miernym rozostupom písmen. Menšie popisky a ovládacie prvky používajú jednoduchý, dobre čitateľný bezpätkový rez. Pôvodné fonty sa zo screenshotu nedajú spoľahlivo určiť; vhodnými alternatívami sú **Bodoni Moda** alebo **Playfair Display** pre hlavný serif, **Sacramento** alebo **Allura** pre rukopisný akcent a **Montserrat** pre navigáciu a drobný text. Zachovaj jasnú hierarchiu: výrazný nadpis, obmedzený ružový akcent a nenápadné ovládacie prvky.
+Navigácia je veľmi drobná, bezpätková, verzálková a s miernym rozostupom písmen. Menšie popisky a ovládacie prvky používajú jednoduchý, dobre čitateľný bezpätkový rez. Pôvodné fonty sa zo screenshotu nedajú spoľahlivo určiť; použi **Playfair Display** pre hlavný serif, **Caveat** pre krátky rukopisný akcent a **Montserrat** pre navigáciu a drobný text. Všetky tri podporujú slovenskú diakritiku. Zachovaj jasnú hierarchiu: výrazný nadpis, obmedzený ružový akcent a nenápadné ovládacie prvky.
 
 ## Tlačidlá a odkazy
 
