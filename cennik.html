@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe1dc">
+  <meta name="description" content="Prehľadný cenník vintage tort z cukrárne MŇAM. Pozrite si základné ceny podľa veľkosti aj príplatky.">
+  <title>Cenník — MŇAM | Vintage torty na mieru</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#domov" aria-label="MŇAM, domov"><img src="img/logo.png" alt=""></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Otvoriť navigáciu">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Hlavná navigácia">
+      <a href="index.html#domov">Domov</a>
+      <a href="ponuka.html">Ponuka</a>
+      <a href="cennik.html" aria-current="page">Cenník</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <form class="site-search" role="search">
+      <label class="visually-hidden" for="site-search-input">Hľadať na stránke</label>
+      <input id="site-search-input" type="search" placeholder="Hľadať">
+      <button type="submit" aria-label="Vyhľadať">⌕</button>
+    </form>
+  </header>
+
+  <main class="price-page">
+    <section class="price-hero" aria-labelledby="price-hero-title">
+      <div class="photo-crop price-hero-photo" aria-hidden="true">
+        <img src="img/cennikhero.png" alt="">
+      </div>
+      <div class="price-hero-overlay" aria-hidden="true"></div>
+      <div class="price-hero-copy">
+        <p class="eyebrow">Cenník</p>
+        <h1 id="price-hero-title">Prehľadný cenník<br>pre vašu dokonalú tortu</h1>
+        <p>Prehľadné ceny bez skrytých poplatkov.<br>Poskladajte si rozpočet pre vašu vysnívanú vintage tortu.</p>
+      </div>
+    </section>
+
+    <section class="base-prices price-section" aria-labelledby="base-prices-title">
+      <div class="price-content">
+        <h2 class="price-section-title" id="base-prices-title">ZÁKLADNÁ CENA PODĽA VEĽKOSTI</h2>
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th scope="col">Veľkosť torty</th>
+                <th scope="col">Priemer/Porcie</th>
+                <th scope="col">Základná cena</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Bento</th><td>10 cm (1–2 porcie)</td><td>18 €</td></tr>
+              <tr><th scope="row">Malá</th><td>15 cm (6–10 porcií)</td><td>38 €</td></tr>
+              <tr><th scope="row">Stredná</th><td>20 cm (15–20 porcií)</td><td>58 €</td></tr>
+              <tr><th scope="row">Veľká/Poschodová</th><td>25 cm (25–30 porcií)</td><td>od 85 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="surcharges price-section" aria-labelledby="surcharges-title">
+      <div class="price-content">
+        <h2 class="price-section-title" id="surcharges-title">PRÍPLATKY</h2>
+        <div class="price-table-wrap surcharge-table-wrap">
+          <table class="price-table surcharge-table">
+            <thead>
+              <tr>
+                <th scope="col">Položka</th>
+                <th scope="col">Doplatok</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Ovocie do vnútra</th><td>+ 3 € / Bento<br>+ 5 € / Ostatné</td></tr>
+              <tr><th scope="row">Zdobenie &amp; Detail</th><td>+ 4 €</td></tr>
+              <tr><th scope="row">Intolerancia</th><td>+ 10 % z ceny</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="included-price" aria-labelledby="included-price-title">
+      <div class="photo-crop included-price-photo" aria-hidden="true">
+        <img src="img/vcene.png" alt="">
+      </div>
+      <div class="included-price-copy">
+        <h2 id="included-price-title">Čo máte v cene?</h2>
+        <p>Korpusy a krémy z našej ponuky máte automaticky v základnej cene torty bez akýchkoľvek poplatkov.</p>
+        <p>Vlastný nápis (ručne písaný text krémom, vek alebo odkaz) a tradičné Vintage piping krémové volániky sú taktiež plne v cene.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner content-width">
+      <div class="footer-brand">
+        <a class="brand" href="index.html#domov" aria-label="MŇAM, domov"><img src="img/logo.png" alt=""></a>
+        <p>Vintage torty pre vaše<br>najsladšie momenty</p>
+        <a href="mailto:info@mnamtorty.sk">✉ &nbsp; info@mnamtorty.sk</a>
+        <p class="footer-phone">☎ &nbsp; +421 XXX XXX XXX</p>
+      </div>
+      <div class="footer-column">
+        <h2>Adresa:</h2>
+        <p>Vymyslená 3, Prešov</p>
+        <h2>Otváracie hodiny:</h2>
+        <p>Po - Pia: 09:00 - 18:00<br>So: 09:00 - 14:00<br>Ne: Zatvorené (výdaj iba po dohode)</p>
+        <p class="footer-order">Objednať cez formulár &nbsp; <a href="mailto:info@mnamtorty.sk?subject=Objednávka%20torty">Objednať&nbsp; →</a></p>
+      </div>
+      <nav class="footer-column footer-links" aria-label="Odkazy v päte">
+        <a href="index.html#domov">Domov</a>
+        <a href="ponuka.html">Ponuka</a>
+        <a href="cennik.html" aria-current="page">Cenník</a>
+        <a href="index.html#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

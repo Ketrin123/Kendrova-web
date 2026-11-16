@@ -23,7 +23,7 @@ Typografia kombinuje jemný redakčný serif s rukopisným akcentom a čistým b
 
 Rozdelenie fontov:
 
-- **Playfair Display** používaj na hlavný nadpis a výrazné nadpisy sekcií; zachová elegantný vintage charakter.
+- **Times New Roman** používaj na hlavný nadpis a výrazné nadpisy sekcií; zachová elegantný vintage charakter.
 - **Caveat** používaj iba na krátke akcenty a prednadpisy, napríklad „Portfólio“ alebo „Ponúkame“. Nepoužívaj ho na odseky ani dôležité pokyny.
 - **Montserrat** používaj na bežné texty, menšie nadpisy, navigáciu, pätu aj všetky tlačidlá. Jeho jednoduchý tvar pomáha čitateľnosti a odlišuje ovládacie prvky od dekoratívnych nadpisov.
 
@@ -40,7 +40,7 @@ Rozdelenie fontov:
 | Hlavný nadpis | 36–52 px, responzívne zmenšený na mobile, nikdy pod 28 px |
 | Dekoratívny prednadpis | 22 px |
 
-Text menší než 14 px nepoužívaj na obsah, ktorý treba čítať alebo ovládať. Fonty zadaj cez CSS `font-family` s lokálnymi systémovými náhradami (serif pre Playfair Display, kurzívny/ručný rez pre Caveat, bezpätkové písmo pre Montserrat). Nevyžaduj načítanie fontov z internetu; všetky texty musia zachovať slovenskú diakritiku aj pri použití náhradného písma.
+Text menší než 14 px nepoužívaj na obsah, ktorý treba čítať alebo ovládať. Fonty zadaj cez CSS `font-family` s lokálnymi systémovými náhradami (Times New Roman s pätkovou náhradou, kurzívny/ručný rez pre Caveat, bezpätkové písmo pre Montserrat). Nevyžaduj načítanie fontov z internetu; všetky texty musia zachovať slovenskú diakritiku aj pri použití náhradného písma.
 
 ## Tlačidlá a odkazy
 
