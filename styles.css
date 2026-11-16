@@ -1892,36 +1892,11 @@ input:focus-visible {
   background: var(--pink);
 }
 
-.contact-map > img {
+.contact-map iframe {
   display: block;
   width: 100%;
   aspect-ratio: 2.05 / 1;
-  object-fit: cover;
-}
-
-.map-marker {
-  position: absolute;
-  top: 56%;
-  left: 44%;
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--white);
-  color: var(--wine);
-  transform: translate(-50%, -50%);
-}
-
-.map-marker svg {
-  display: block;
-  width: 32px;
-  height: 32px;
-  fill: var(--wine);
-  stroke: var(--white);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.4;
+  border: 0;
 }
 
 .contact-info-grid {
@@ -2016,7 +1991,7 @@ input:focus-visible {
     width: calc(100% - 40px);
   }
 
-  .contact-map > img {
+  .contact-map iframe {
     min-height: 260px;
     aspect-ratio: 1.5 / 1;
   }
@@ -2040,7 +2015,7 @@ input:focus-visible {
     width: calc(100% - 32px);
   }
 
-  .contact-map > img {
+  .contact-map iframe {
     min-height: 240px;
     aspect-ratio: 1.15 / 1;
   }
