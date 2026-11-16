@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe1dc">
+  <meta name="description" content="Objednajte si vintage tortu na mieru z cukrárne MŇAM. Vyberte termín, veľkosť, chuť a zdobenie.">
+  <title>Objednávka torty — MŇAM</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#domov" aria-label="MŇAM, domov"><img src="img/logo.png" alt=""></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Otvoriť navigáciu">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Hlavná navigácia">
+      <a href="index.html#domov">Domov</a>
+      <a href="ponuka.html">Ponuka</a>
+      <a href="cennik.html">Cenník</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+    <form class="site-search" role="search">
+      <label class="visually-hidden" for="site-search-input">Hľadať na stránke</label>
+      <input id="site-search-input" type="search" placeholder="Hľadať">
+      <button type="submit" aria-label="Vyhľadať">⌕</button>
+    </form>
+  </header>
+
+  <main class="order-page">
+    <section class="order-heading" aria-labelledby="order-page-title">
+      <p class="eyebrow">Formulár</p>
+      <h1 id="order-page-title">Objednávka torty na mieru</h1>
+      <p>Vyplňte detaily vašej vysnívanej torty a my sa postaráme o zvyšok.</p>
+    </section>
+
+    <form class="order-form" data-order-form>
+      <div class="order-contact-grid">
+        <fieldset class="order-card">
+          <legend class="order-card-title">1. Kontaktné údaje</legend>
+          <div class="order-card-content contact-fields">
+            <label class="form-field">
+              <span>Krstné meno</span>
+              <input type="text" name="meno" autocomplete="given-name" required>
+            </label>
+            <label class="form-field">
+              <span>Priezvisko</span>
+              <input type="text" name="priezvisko" autocomplete="family-name" required>
+            </label>
+            <label class="form-field">
+              <span>E-mail adresa</span>
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label class="form-field">
+              <span>Tel. číslo</span>
+              <input type="tel" name="telefon" value="+421" autocomplete="tel" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="order-card">
+          <legend class="order-card-title">2. Dátum a spôsob doručenia</legend>
+          <div class="order-card-content delivery-fields">
+            <label class="form-field date-field">
+              <span class="visually-hidden">Dátum vyzdvihnutia alebo doručenia</span>
+              <input type="date" name="datum" aria-label="Dátum vyzdvihnutia alebo doručenia" required>
+            </label>
+            <div class="delivery-options" role="group" aria-label="Spôsob prevzatia torty">
+              <label><input type="radio" name="prevzatie" value="Osobný odber (Vymyslená 3, Prešov)" checked> <span>Osobný odber (Vymyslená 3, Prešov)</span></label>
+              <label><input type="radio" name="prevzatie" value="Dovoz na adresu"> <span>Dovoz na adresu</span></label>
+            </div>
+            <div class="delivery-address-fields" data-delivery-address hidden>
+              <label class="form-field">
+                <span>Ulica a číslo domu</span>
+                <input type="text" name="ulica" autocomplete="street-address" disabled>
+              </label>
+              <div class="address-city-row">
+                <label class="form-field">
+                  <span>Mesto</span>
+                  <input type="text" name="mesto" autocomplete="address-level2" disabled>
+                </label>
+                <label class="form-field">
+                  <span>PSČ</span>
+                  <input type="text" name="psc" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{3}\s?[0-9]{2}" disabled>
+                </label>
+              </div>
+              <label class="form-field">
+                <span>Poznámka pre kuriéra</span>
+                <input type="text" name="poznamka-dovoz" disabled>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="cake-list" data-cake-list>
+        <fieldset class="order-card cake-card" data-cake-card>
+          <legend class="order-card-title cake-card-title">
+            <span data-cake-heading>3. Navrhnite si tortu</span>
+            <button class="remove-cake-button" type="button" data-remove-cake hidden>Odstrániť tortu</button>
+          </legend>
+          <div class="order-card-content cake-card-content">
+            <div class="cake-config-grid">
+              <label class="form-field quantity-field">
+                <span>Počet kusov</span>
+                <span class="quantity-control">
+                  <input type="number" min="1" step="1" value="1" name="cakes[0][pocet]" aria-label="Počet kusov torty" required>
+                  <span class="quantity-buttons">
+                    <button type="button" data-quantity-step="1" aria-label="Pridať jeden kus">▲</button>
+                    <button type="button" data-quantity-step="-1" aria-label="Odobrať jeden kus">▼</button>
+                  </span>
+                </span>
+              </label>
+              <label class="form-field">
+                <span>Veľkosť torty</span>
+                <select name="cakes[0][velkost]" data-cake-size required>
+                  <option value="Bento">Bento</option>
+                  <option value="Malá">Malá</option>
+                  <option value="Stredná">Stredná</option>
+                  <option value="Veľká / Poschodová">Veľká / Poschodová torta</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Tvar torty</span>
+                <select name="cakes[0][tvar]" required>
+                  <option>Okrúhla</option>
+                  <option>Štvorcová</option>
+                  <option>Srdcová</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Korpus</span>
+                <select name="cakes[0][korpus]" required>
+                  <option>Vanilkový</option>
+                  <option>Čokoládový</option>
+                  <option>Orechový</option>
+                  <option>Red Velvet</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>Krémová plnka</span>
+                <select name="cakes[0][plnka]" required>
+                  <option>Mascarpone s vanilkou</option>
+                  <option>Belgická čokoláda</option>
+                  <option>Slaný karamel</option>
+                  <option>Tvarohovo-smotanová</option>
+                  <option>Citrónová</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="tiered-fields" data-tiered-options hidden>
+              <h3>Poschodia torty</h3>
+              <div class="tiered-select-grid">
+                <label class="form-field">
+                  <span>Spodné poschodie – korpus</span>
+                  <select name="cakes[0][spodny-korpus]">
+                    <option>Vanilkový</option><option>Čokoládový</option><option>Orechový</option><option>Red Velvet</option>
+                  </select>
+                </label>
+                <label class="form-field">
+                  <span>Spodné poschodie – plnka</span>
+                  <select name="cakes[0][spodna-plnka]">
+                    <option>Mascarpone s vanilkou</option><option>Belgická čokoláda</option><option>Slaný karamel</option><option>Tvarohovo-smotanová</option><option>Citrónová</option>
+                  </select>
+                </label>
+                <label class="form-field">
+                  <span>Vrchné poschodie – korpus</span>
+                  <select name="cakes[0][vrchny-korpus]">
+                    <option>Vanilkový</option><option>Čokoládový</option><option>Orechový</option><option>Red Velvet</option>
+                  </select>
+                </label>
+                <label class="form-field">
+                  <span>Vrchné poschodie – plnka</span>
+                  <select name="cakes[0][vrchna-plnka]">
+                    <option>Mascarpone s vanilkou</option><option>Belgická čokoláda</option><option>Slaný karamel</option><option>Tvarohovo-smotanová</option><option>Citrónová</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="cake-option-groups">
+              <fieldset class="cake-option-group">
+                <legend>Ovocie (vnútri torty)</legend>
+                <p>Vyberte všetky požadované</p>
+                <label><input type="checkbox" name="cakes[0][ovocie][]" value="Jahody"> <span>Jahody</span></label>
+                <label><input type="checkbox" name="cakes[0][ovocie][]" value="Maliny"> <span>Maliny</span></label>
+                <label><input type="checkbox" name="cakes[0][ovocie][]" value="Čerešne"> <span>Čerešne</span></label>
+                <label><input type="checkbox" name="cakes[0][ovocie][]" value="Broskyne"> <span>Broskyne</span></label>
+              </fieldset>
+              <fieldset class="cake-option-group">
+                <legend>Zdobenie</legend>
+                <p>Vyberte všetky požadované</p>
+                <label><input type="checkbox" name="cakes[0][zdobenie][]" value="Vintage piping"> <span>Vintage piping</span></label>
+                <label><input type="checkbox" name="cakes[0][zdobenie][]" value="Čerstvé ovocie"> <span>Čerstvé ovocie</span></label>
+                <label><input type="checkbox" name="cakes[0][zdobenie][]" value="Coquette detaily"> <span>Coquette detaily</span></label>
+                <label><input type="checkbox" name="cakes[0][zdobenie][]" value="Nápis na tortu"> <span>Nápis na tortu</span></label>
+              </fieldset>
+              <fieldset class="cake-option-group">
+                <legend>Špeciálne diéty</legend>
+                <p>Vyberte všetky požadované</p>
+                <label><input type="checkbox" name="cakes[0][dieta][]" value="Bez lepku"> <span>Bez lepku</span></label>
+                <label><input type="checkbox" name="cakes[0][dieta][]" value="Bez laktózy"> <span>Bez laktózy</span></label>
+                <label><input type="checkbox" name="cakes[0][dieta][]" value="Vegan"> <span>Vegan</span></label>
+              </fieldset>
+            </div>
+
+            <label class="form-field cake-message-field">
+              <span>Nápis na tortu</span>
+              <input type="text" name="cakes[0][napis]" placeholder="napr. Všetko najlepšie Lenka">
+            </label>
+            <label class="form-field cake-note-field">
+              <span>Poznámka</span>
+              <textarea name="cakes[0][poznamka]" rows="3" placeholder="napr. alergie, požiadavky, ..."></textarea>
+            </label>
+            <label class="file-upload">
+              <input type="file" name="cakes[0][inspiracia]" accept="image/*" data-inspiration>
+              <span class="file-upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M24 8v32M8 24h32"/><path d="M35 10h-14a3 3 0 0 0-3 3v22a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V17Z"/><circle cx="31" cy="21" r="3"/><path d="m18 34 8-8 9 9"/></svg>
+              </span>
+              <span data-file-name>Pridať vlastnú fotografiu pre inšpiráciu</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <button class="add-cake-button" type="button" data-add-cake>
+        <span aria-hidden="true">+</span> Pridať ďalšiu tortu
+      </button>
+      <p class="order-submit-note" data-order-status aria-live="polite"></p>
+      <button class="button button-dark order-submit-button" type="submit">Vytvoriť objednávku</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner content-width">
+      <div class="footer-brand">
+        <a class="brand" href="index.html#domov" aria-label="MŇAM, domov"><img src="img/logo.png" alt=""></a>
+        <p>Vintage torty pre vaše<br>najsladšie momenty</p>
+        <a href="mailto:info@mnamtorty.sk"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>info@mnamtorty.sk</span></a>
+        <p class="footer-phone"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-7-7l3-2-2-5Z"/></svg><span>+421 XXX XXX XXX</span></p>
+      </div>
+      <div class="footer-column">
+        <h2>Adresa:</h2>
+        <p class="footer-address"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg><span>Vymyslená 3, Prešov</span></p>
+        <h2>Otváracie hodiny:</h2>
+        <p>Po - Pia: 09:00 - 18:00<br>So: 09:00 - 14:00<br>Ne: Zatvorené (výdaj iba po dohode)</p>
+        <p class="footer-order">Objednať cez formulár &nbsp; <a href="formular.html">Objednať&nbsp; →</a></p>
+      </div>
+      <nav class="footer-column footer-links" aria-label="Odkazy v päte">
+        <a href="index.html#domov">Domov</a>
+        <a href="ponuka.html">Ponuka</a>
+        <a href="cennik.html">Cenník</a>
+        <a href="kontakt.html">Kontakt</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
