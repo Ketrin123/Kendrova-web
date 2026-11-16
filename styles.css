@@ -131,7 +131,11 @@ input:focus-visible {
 }
 
 .main-nav a[aria-current="page"] {
-  color: var(--pink-deep);
+  color: var(--wine);
+}
+
+.main-nav a[aria-current="page"]:hover {
+  color: var(--cherry);
 }
 
 .site-search {
