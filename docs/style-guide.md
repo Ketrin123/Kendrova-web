@@ -25,7 +25,7 @@ Rozdelenie fontov:
 
 - **Times New Roman** používaj na hlavný nadpis a výrazné nadpisy sekcií; zachová elegantný vintage charakter.
 - **Caveat** používaj iba na krátke akcenty a prednadpisy, napríklad „Portfólio“ alebo „Ponúkame“. Nepoužívaj ho na odseky ani dôležité pokyny.
-- **Montserrat** používaj na bežné texty, menšie nadpisy, navigáciu, pätu aj všetky tlačidlá. Jeho jednoduchý tvar pomáha čitateľnosti a odlišuje ovládacie prvky od dekoratívnych nadpisov.
+- **Montserrat** používaj na bežné texty, menšie nadpisy, navigáciu, pätu aj všetky tlačidlá. Výnimkou sú tri názvy ponuky na úvodnej stránke („Svadobné torty“, „Klasické vintage torty“, „Bento tortičky“), ktoré používajú Times New Roman kurzívou a bez tučného rezu. Jeho jednoduchý tvar pomáha čitateľnosti a odlišuje ovládacie prvky od dekoratívnych nadpisov.
 
 Čitateľnosť a jednotnosť majú prednosť pred drobnými popiskami. Rovnaké úrovne nadpisov a bežné texty používajú rovnakú veľkosť na celej stránke; nemenia sa podľa sekcie ani zariadenia, s výnimkou uvedeného responzívneho zmenšenia.
 
