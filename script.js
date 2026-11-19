@@ -91,6 +91,16 @@ if (orderForm) {
     });
   };
 
+  const updateCakeMessageField = (card) => {
+    const messageToggle = card.querySelector("[data-cake-message-toggle]");
+    const messageField = card.querySelector("[data-cake-message-field]");
+    const messageInput = messageField?.querySelector("input");
+    const isEnabled = messageToggle instanceof HTMLInputElement && messageToggle.checked;
+
+    if (messageField) messageField.hidden = !isEnabled;
+    if (messageInput) messageInput.disabled = !isEnabled;
+  };
+
   const updateDateMinimum = () => {
     const dateInput = orderForm.querySelector('input[name="datum"]');
     if (!dateInput) return;
@@ -113,6 +123,9 @@ if (orderForm) {
     const cakeCard = target.closest("[data-cake-card]");
     if (cakeCard && target.matches("[data-cake-size]")) {
       updateTieredOptions(cakeCard);
+    }
+    if (cakeCard && target.matches("[data-cake-message-toggle]")) {
+      updateCakeMessageField(cakeCard);
     }
 
     if (target.matches("[data-inspiration]")) {
@@ -178,6 +191,7 @@ if (orderForm) {
       const fileName = newCard.querySelector("[data-file-name]");
       if (fileName) fileName.textContent = "Pridať vlastnú fotografiu pre inšpiráciu";
       updateTieredOptions(newCard);
+      updateCakeMessageField(newCard);
       cakeList.append(newCard);
       newCard.querySelector("[data-cake-heading]")?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
@@ -221,7 +235,10 @@ if (orderForm) {
     window.location.href = `mailto:info@mnamtorty.sk?subject=${subject}&body=${body}`;
   });
 
-  orderForm.querySelectorAll("[data-cake-card]").forEach(updateTieredOptions);
+  orderForm.querySelectorAll("[data-cake-card]").forEach((card) => {
+    updateTieredOptions(card);
+    updateCakeMessageField(card);
+  });
   updateDeliveryAddress();
   updateDateMinimum();
 }

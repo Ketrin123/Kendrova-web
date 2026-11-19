@@ -1228,6 +1228,7 @@ input:focus-visible {
 
 .delivery-address-fields[hidden],
 .tiered-fields[hidden],
+.cake-message-field[hidden],
 .remove-cake-button[hidden] {
   display: none;
 }
@@ -1277,31 +1278,63 @@ input:focus-visible {
   gap: 14px;
 }
 
+@media (min-width: 1000px) {
+  .cake-config-grid > .cake-size-field,
+  .cake-config-grid > .cake-shape-field,
+  .cake-config-grid > .cake-sponge-field {
+    transform: translateX(-30px);
+  }
+
+  .cake-config-grid select[name$="[plnka]"] {
+    position: relative;
+    left: -30px;
+    width: calc(100% + 30px);
+  }
+}
+
 .quantity-control {
-  display: flex;
+  position: relative;
+  display: block;
+  width: 82px;
   min-height: 42px;
 }
 
 .quantity-control > input {
-  width: 62px;
+  width: 82px;
   min-height: 42px;
-  padding: 5px;
-  text-align: center;
+  padding: 5px 24px 5px 8px;
+  text-align: left;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.quantity-control > input::-webkit-inner-spin-button,
+.quantity-control > input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
 }
 
 .quantity-buttons {
+  position: absolute;
+  top: 3px;
+  right: 3px;
   display: grid;
-  width: 32px;
+  width: 16px;
+  height: 36px;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
 .quantity-buttons button {
-  min-height: 21px;
+  display: grid;
+  min-height: 0;
+  place-items: center;
   padding: 0;
   border: 0;
-  background: var(--white);
+  background: transparent;
   color: var(--wine);
   cursor: pointer;
-  font-size: 13px;
+  font-size: 9px;
+  line-height: 1;
 }
 
 .quantity-buttons button:hover {
@@ -1554,9 +1587,24 @@ input:focus-visible {
     gap: 24px 16px;
   }
 
+  .footer-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .footer-inner > .footer-column:not(.footer-links) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
   .footer-links {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
     flex-direction: column;
+    justify-content: center;
     gap: 20px;
+    padding-block: 0;
   }
 }
 
@@ -2046,6 +2094,7 @@ input:focus-visible {
 
   .shape-grid .offer-image-card img {
     aspect-ratio: 1;
+    margin-inline: auto;
   }
 
   .sponge-grid,
@@ -2318,11 +2367,39 @@ input:focus-visible {
   }
 
   .price-table {
-    min-width: 620px;
+    min-width: 0;
+    table-layout: fixed;
+    font-size: var(--font-small);
+  }
+
+  .price-table th,
+  .price-table td {
+    padding: 8px 5px;
+    overflow-wrap: anywhere;
+  }
+
+  .price-table:not(.surcharge-table) th:nth-child(1) {
+    width: 32%;
+  }
+
+  .price-table:not(.surcharge-table) th:nth-child(2) {
+    width: 38%;
+  }
+
+  .price-table:not(.surcharge-table) th:nth-child(3) {
+    width: 30%;
   }
 
   .surcharge-table {
-    min-width: 460px;
+    min-width: 0;
+  }
+
+  .surcharge-table th:first-child {
+    width: 64%;
+  }
+
+  .surcharge-table th:last-child {
+    width: 36%;
   }
 
   .included-price {

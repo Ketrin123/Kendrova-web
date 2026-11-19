@@ -112,7 +112,7 @@
                   </span>
                 </span>
               </label>
-              <label class="form-field">
+              <label class="form-field cake-size-field">
                 <span>Veľkosť torty</span>
                 <select name="cakes[0][velkost]" data-cake-size required>
                   <option value="Bento">Bento</option>
@@ -121,7 +121,7 @@
                   <option value="Veľká / Poschodová">Veľká / Poschodová torta</option>
                 </select>
               </label>
-              <label class="form-field">
+              <label class="form-field cake-shape-field">
                 <span>Tvar torty</span>
                 <select name="cakes[0][tvar]" required>
                   <option>Okrúhla</option>
@@ -129,7 +129,7 @@
                   <option>Srdcová</option>
                 </select>
               </label>
-              <label class="form-field">
+              <label class="form-field cake-sponge-field">
                 <span>Korpus</span>
                 <select name="cakes[0][korpus]" required>
                   <option>Vanilkový</option>
@@ -195,7 +195,7 @@
                 <label><input type="checkbox" name="cakes[0][zdobenie][]" value="Vintage piping"> <span>Vintage piping</span></label>
                 <label><input type="checkbox" name="cakes[0][zdobenie][]" value="Čerstvé ovocie"> <span>Čerstvé ovocie</span></label>
                 <label><input type="checkbox" name="cakes[0][zdobenie][]" value="Coquette detaily"> <span>Coquette detaily</span></label>
-                <label><input type="checkbox" name="cakes[0][zdobenie][]" value="Nápis na tortu"> <span>Nápis na tortu</span></label>
+                <label><input type="checkbox" name="cakes[0][zdobenie][]" value="Nápis na tortu" data-cake-message-toggle> <span>Nápis na tortu</span></label>
               </fieldset>
               <fieldset class="cake-option-group">
                 <legend>Špeciálne diéty</legend>
@@ -206,9 +206,9 @@
               </fieldset>
             </div>
 
-            <label class="form-field cake-message-field">
+            <label class="form-field cake-message-field" data-cake-message-field hidden>
               <span>Nápis na tortu</span>
-              <input type="text" name="cakes[0][napis]" placeholder="napr. Všetko najlepšie Lenka">
+              <input type="text" name="cakes[0][napis]" placeholder="napr. Všetko najlepšie Lenka" disabled>
             </label>
             <label class="form-field cake-note-field">
               <span>Poznámka</span>
@@ -217,7 +217,7 @@
             <label class="file-upload">
               <input type="file" name="cakes[0][inspiracia]" accept="image/*" data-inspiration>
               <span class="file-upload-icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48"><path d="M24 8v32M8 24h32"/><path d="M35 10h-14a3 3 0 0 0-3 3v22a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V17Z"/><circle cx="31" cy="21" r="3"/><path d="m18 34 8-8 9 9"/></svg>
+                <svg viewBox="0 0 48 48"><path d="M10 15v18M2 24h16"/><rect x="23" y="12" width="22" height="24" rx="2"/><circle cx="29" cy="19" r="2"/><path d="m25 32 6-7 4 4 3-3 5 6"/></svg>
               </span>
               <span data-file-name>Pridať vlastnú fotografiu pre inšpiráciu</span>
             </label>
