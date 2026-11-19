@@ -584,6 +584,12 @@ input:focus-visible {
   color: var(--white);
 }
 
+@media (min-width: 1200px) {
+  .advice {
+    aspect-ratio: 4.5 / 1;
+  }
+}
+
 .advice-photo {
   position: absolute;
   inset: 0;
@@ -920,6 +926,18 @@ input:focus-visible {
     width: 57%;
   }
 
+  .offer-photo-small,
+  .offer-photo-wedding,
+  .offer-photo-vintage {
+    transform: translateY(5px);
+  }
+
+  .offer-photo-bento {
+    right: 0;
+    width: 10%;
+    transform: translateX(30px);
+  }
+
   .offer-categories h2 {
     font-size: 22px;
   }
@@ -930,11 +948,11 @@ input:focus-visible {
   }
 
   .gallery-track {
-    gap: 12px;
+    gap: 0;
   }
 
   .gallery-item {
-    flex-basis: calc((100% - 24px) / 3);
+    flex-basis: 100%;
   }
 
   .steps-grid {
@@ -944,7 +962,8 @@ input:focus-visible {
   }
 
   .advice {
-    min-height: 260px;
+    min-height: 0;
+    aspect-ratio: auto;
   }
 
   .advice-copy {
@@ -954,8 +973,32 @@ input:focus-visible {
   }
 
   .footer-inner {
-    grid-template-columns: 1fr 1.2fr 0.45fr;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 24px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .footer-inner > .footer-column:not(.footer-links) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .footer-links {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    justify-content: center;
     gap: 20px;
+    padding-block: 0;
+    transform: translate(-18px, 11px);
+  }
+
+  .footer-inner > * {
+    min-width: 0;
   }
 }
 
@@ -1014,7 +1057,7 @@ input:focus-visible {
   }
 
   .offer-photo-wedding {
-    top: 48%;
+    top: 43%;
     left: 2%;
     width: 17%;
   }
@@ -1031,13 +1074,6 @@ input:focus-visible {
     width: 13%;
   }
 
-  .gallery-track {
-    gap: 8px;
-  }
-
-  .gallery-item {
-    flex-basis: calc((100% - 16px) / 3);
-  }
 }
 
 .order-page {
@@ -1500,7 +1536,7 @@ input:focus-visible {
   }
 
   .gallery-photo {
-    aspect-ratio: 1.25 / 1;
+    aspect-ratio: 1 / 1;
   }
 
   .steps-grid {
@@ -1514,15 +1550,13 @@ input:focus-visible {
   }
 
   .footer-inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 14px;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 24px 16px;
   }
 
   .footer-links {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 8px;
+    flex-direction: column;
+    gap: 20px;
   }
 }
 
