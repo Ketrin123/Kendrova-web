@@ -1396,14 +1396,13 @@ input:focus-visible {
 .file-upload {
   display: flex;
   min-height: 170px;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   flex-direction: column;
   gap: 10px;
   padding: 18px;
   border: 1px solid var(--wine);
   color: var(--wine);
-  cursor: pointer;
   text-align: center;
 }
 
@@ -1420,6 +1419,16 @@ input:focus-visible {
   clip-path: inset(50%);
 }
 
+.file-upload-trigger {
+  display: flex;
+  min-height: 100px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+}
+
 .file-upload-icon svg {
   display: block;
   width: 42px;
@@ -1429,6 +1438,51 @@ input:focus-visible {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 2;
+}
+
+.inspiration-file-list {
+  display: grid;
+  width: 100%;
+  gap: 8px;
+}
+
+.inspiration-file-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--wine);
+  background: rgba(245, 186, 186, 0.18);
+}
+
+.inspiration-file-preview {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+}
+
+.inspiration-file-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--wine);
+  font-size: var(--font-small);
+}
+
+.inspiration-file-remove {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--wine);
+  background: transparent;
+  color: var(--wine);
+  cursor: pointer;
+  font: inherit;
+}
+
+.inspiration-file-remove:hover {
+  background: var(--wine);
+  color: var(--white);
 }
 
 .add-cake-button {

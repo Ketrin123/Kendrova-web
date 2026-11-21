@@ -66,7 +66,52 @@ if (orderForm) {
   const deliveryAddress = orderForm.querySelector("[data-delivery-address]");
   const cakeList = orderForm.querySelector("[data-cake-list]");
   const orderStatus = orderForm.querySelector("[data-order-status]");
+  const selectedInspirationFiles = new WeakMap();
   let nextCakeNumber = cakeList?.children.length ?? 1;
+
+  const updateInspirationFiles = (input, files = Array.from(input.files ?? [])) => {
+    selectedInspirationFiles.set(input, files);
+    const fileList = input.closest("[data-cake-card]")?.querySelector("[data-inspiration-list]");
+    if (!fileList) return;
+
+    fileList.querySelectorAll("[data-preview-url]").forEach((preview) => {
+      URL.revokeObjectURL(preview.dataset.previewUrl);
+    });
+    fileList.replaceChildren();
+
+    files.forEach((file, index) => {
+      const item = document.createElement("div");
+      item.className = "inspiration-file-item";
+      item.setAttribute("role", "listitem");
+
+      const preview = document.createElement("img");
+      preview.className = "inspiration-file-preview";
+      preview.src = URL.createObjectURL(file);
+      preview.dataset.previewUrl = preview.src;
+      preview.alt = `Náhľad súboru ${file.name}`;
+
+      const name = document.createElement("span");
+      name.className = "inspiration-file-name";
+      name.textContent = file.name;
+
+      const removeButton = document.createElement("button");
+      removeButton.className = "inspiration-file-remove";
+      removeButton.type = "button";
+      removeButton.dataset.removeInspiration = String(index);
+      removeButton.setAttribute("aria-label", `Odstrániť súbor ${file.name}`);
+      removeButton.textContent = "Odstrániť";
+
+      item.append(preview, name, removeButton);
+      fileList.append(item);
+    });
+
+    const fileName = input.closest(".file-upload")?.querySelector("[data-file-name]");
+    if (fileName) {
+      fileName.textContent = files.length
+        ? "Pridať ďalšie fotografie"
+        : "Pridať fotografie pre inšpiráciu";
+    }
+  };
 
   const updateDeliveryAddress = () => {
     const deliverySelected = orderForm.querySelector('input[name="prevzatie"]:checked')?.value === "Dovoz na adresu";
@@ -129,11 +174,18 @@ if (orderForm) {
     }
 
     if (target.matches("[data-inspiration]")) {
-      const fileName = target.files?.[0]?.name;
-      const label = target.closest(".file-upload")?.querySelector("[data-file-name]");
-      if (label) {
-        label.textContent = fileName || "Pridať vlastnú fotografiu pre inšpiráciu";
-      }
+      const previousFiles = selectedInspirationFiles.get(target) ?? [];
+      const selectedFiles = Array.from(target.files ?? []);
+      const mergedFiles = new Map(
+        [...previousFiles, ...selectedFiles].map((file) => [
+          JSON.stringify([file.name, file.size, file.lastModified]),
+          file
+        ])
+      );
+      const transfer = new DataTransfer();
+      mergedFiles.forEach((file) => transfer.items.add(file));
+      target.files = transfer.files;
+      updateInspirationFiles(target, Array.from(transfer.files));
     }
   });
 
@@ -149,6 +201,21 @@ if (orderForm) {
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
 
+    const removeInspiration = target.closest("[data-remove-inspiration]");
+    if (removeInspiration) {
+      const card = removeInspiration.closest("[data-cake-card]");
+      const input = card?.querySelector("[data-inspiration]");
+      if (input instanceof HTMLInputElement) {
+        const removedIndex = Number(removeInspiration.dataset.removeInspiration);
+        const remainingFiles = Array.from(input.files ?? []).filter((_, index) => index !== removedIndex);
+        const transfer = new DataTransfer();
+        remainingFiles.forEach((file) => transfer.items.add(file));
+        input.files = transfer.files;
+        updateInspirationFiles(input);
+      }
+      return;
+    }
+
     const quantityButton = target.closest("[data-quantity-step]");
     if (quantityButton) {
       const quantityInput = quantityButton.closest(".quantity-control")?.querySelector('input[type="number"]');
@@ -162,7 +229,11 @@ if (orderForm) {
 
     const removeButton = target.closest("[data-remove-cake]");
     if (removeButton) {
-      removeButton.closest("[data-cake-card]")?.remove();
+      const card = removeButton.closest("[data-cake-card]");
+      card?.querySelectorAll("[data-preview-url]").forEach((preview) => {
+        URL.revokeObjectURL(preview.dataset.previewUrl);
+      });
+      card?.remove();
       return;
     }
 
@@ -189,7 +260,8 @@ if (orderForm) {
         if (field instanceof HTMLSelectElement) field.selectedIndex = 0;
       });
       const fileName = newCard.querySelector("[data-file-name]");
-      if (fileName) fileName.textContent = "Pridať vlastnú fotografiu pre inšpiráciu";
+      if (fileName) fileName.textContent = "Pridať fotografie pre inšpiráciu";
+      newCard.querySelector("[data-inspiration-list]")?.replaceChildren();
       updateTieredOptions(newCard);
       updateCakeMessageField(newCard);
       cakeList.append(newCard);
@@ -227,7 +299,7 @@ if (orderForm) {
     });
 
     if (orderStatus) {
-      orderStatus.textContent = "Otvorí sa e-mailová aplikácia s pripravenou objednávkou. Skontrolujte údaje a e-mail odošlite; vybranú fotografiu priložte k správe.";
+      orderStatus.textContent = "Otvorí sa e-mailová aplikácia s pripravenou objednávkou. Skontrolujte údaje a e-mail odošlite; vybrané fotografie priložte k správe.";
     }
 
     const subject = encodeURIComponent("Objednávka torty na mieru");

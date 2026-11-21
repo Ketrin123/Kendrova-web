@@ -215,13 +215,16 @@
               <span>Poznámka</span>
               <textarea name="cakes[0][poznamka]" rows="3" placeholder="napr. alergie, požiadavky, ..."></textarea>
             </label>
-            <label class="file-upload">
-              <input type="file" name="cakes[0][inspiracia]" accept="image/*" data-inspiration>
+            <div class="file-upload">
+              <label class="file-upload-trigger">
+              <input type="file" name="cakes[0][inspiracia]" accept="image/*" multiple data-inspiration>
               <span class="file-upload-icon" aria-hidden="true">
                 <svg viewBox="0 0 48 48"><path d="M10 15v18M2 24h16"/><rect x="23" y="12" width="22" height="24" rx="2"/><circle cx="29" cy="19" r="2"/><path d="m25 32 6-7 4 4 3-3 5 6"/></svg>
               </span>
-              <span data-file-name>Pridať vlastnú fotografiu pre inšpiráciu</span>
-            </label>
+              <span data-file-name>Pridať fotografie pre inšpiráciu</span>
+              </label>
+              <div class="inspiration-file-list" data-inspiration-list role="list" aria-label="Fotografie pre inšpiráciu" aria-live="polite"></div>
+            </div>
           </div>
         </fieldset>
       </div>
