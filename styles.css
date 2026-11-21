@@ -1633,6 +1633,10 @@ input:focus-visible {
   text-align: center;
 }
 
+.offer-hero {
+  min-height: clamp(280px, 33vw, 400px);
+}
+
 .offer-hero-photo,
 .offer-order-photo {
   position: absolute;
@@ -2027,9 +2031,15 @@ input:focus-visible {
   }
 }
 
+@media (max-width: 700px) {
+  .offer-hero {
+    min-height: 320px;
+  }
+}
+
 @media (max-width: 540px) {
   .offer-hero {
-    min-height: 480px;
+    min-height: 320px;
   }
 
   .offer-hero-copy {
@@ -2416,6 +2426,10 @@ input:focus-visible {
 }
 
 @media (max-width: 440px) {
+  .offer-hero {
+    min-height: 340px;
+  }
+
   .price-hero {
     min-height: 340px;
   }
