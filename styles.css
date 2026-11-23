@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
   --pink: #f5baba;
-  --header-footer: #efe1dc;
+  --header-footer: #EFE1DC;
   --pink-deep: #f5baba;
   --cherry: #f5baba;
   --wine: #570301;
@@ -788,6 +788,16 @@ input:focus-visible {
   font-size: var(--font-small);
 }
 
+.footer-disclaimer {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(87, 3, 1, 0.25);
+  font-family: var(--sans);
+  font-size: var(--font-small);
+  line-height: 1.5;
+}
+
 .search-result {
   outline: 2px solid var(--cherry);
   outline-offset: 6px;
@@ -999,6 +1009,11 @@ input:focus-visible {
 
   .footer-inner > * {
     min-width: 0;
+  }
+
+  .footer-disclaimer {
+    grid-column: 1 / -1;
+    grid-row: 3;
   }
 }
 
