@@ -1546,11 +1546,64 @@ input:focus-visible {
   transform: none;
 }
 
-.order-submit-note {
-  max-width: 760px;
-  margin: 20px auto 0;
-  color: var(--white);
+.order-confirmation {
+  width: min(520px, calc(100% - 32px));
+  padding: 32px;
+  border: 2px solid var(--wine);
+  color: var(--wine);
   text-align: center;
+}
+
+.order-confirmation::backdrop {
+  background: rgb(35 16 14 / 58%);
+}
+
+.order-confirmation h2 {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: 30px;
+}
+
+.order-confirmation p {
+  margin: 0 0 24px;
+}
+
+.order-confirmation-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.order-confirmation-actions button {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding-inline: 12px;
+  white-space: normal;
+}
+
+.order-confirmation button {
+  display: flex;
+  margin-inline: auto;
+  background: var(--wine);
+  color: var(--pink);
+  cursor: pointer;
+}
+
+.order-confirmation button:hover {
+  background: var(--pink);
+  color: var(--wine);
+  border-color: var(--wine);
+}
+
+@media (max-width: 480px) {
+  .order-confirmation {
+    padding: 24px 20px;
+  }
+
+  .order-confirmation h2 {
+    font-size: 26px;
+  }
 }
 
 @media (max-width: 760px) {

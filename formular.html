@@ -232,9 +232,23 @@
       <button class="add-cake-button" type="button" data-add-cake>
         <span aria-hidden="true">+</span> Pridať ďalšiu tortu
       </button>
-      <p class="order-submit-note" data-order-status aria-live="polite"></p>
       <button class="button button-dark order-submit-button" type="submit">Vytvoriť objednávku</button>
     </form>
+
+    <dialog class="order-confirmation" data-order-review aria-labelledby="order-review-title">
+      <h2 id="order-review-title">Potvrdiť objednávku?</h2>
+      <p>Naozaj chcete vytvoriť túto objednávku?</p>
+      <div class="order-confirmation-actions">
+        <button class="button button-dark" type="button" data-edit-order>Upraviť objednávku</button>
+        <button class="button button-dark" type="button" data-create-order>Vytvoriť objednávku</button>
+      </div>
+    </dialog>
+
+    <dialog class="order-confirmation" data-order-confirmation aria-labelledby="order-confirmation-title">
+      <h2 id="order-confirmation-title">Objednávka potvrdená</h2>
+      <p>Potvrdzovací e-mail aj s detailami objednávky vám príde na uvedenú adresu a čoskoro vás budeme kontaktovať.</p>
+      <button class="button button-dark" type="button" data-close-order-confirmation>Zavrieť</button>
+    </dialog>
   </main>
 
   <footer class="site-footer">

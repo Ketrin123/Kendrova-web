@@ -65,9 +65,20 @@ const orderForm = document.querySelector("[data-order-form]");
 if (orderForm) {
   const deliveryAddress = orderForm.querySelector("[data-delivery-address]");
   const cakeList = orderForm.querySelector("[data-cake-list]");
-  const orderStatus = orderForm.querySelector("[data-order-status]");
+  const orderReview = document.querySelector("[data-order-review]");
+  const orderConfirmation = document.querySelector("[data-order-confirmation]");
+  const createOrderButton = orderReview?.querySelector("[data-create-order]");
+  const editOrderButton = orderReview?.querySelector("[data-edit-order]");
+  const closeOrderConfirmation = orderConfirmation?.querySelector("[data-close-order-confirmation]");
   const selectedInspirationFiles = new WeakMap();
   let nextCakeNumber = cakeList?.children.length ?? 1;
+
+  closeOrderConfirmation?.addEventListener("click", () => orderConfirmation.close());
+  editOrderButton?.addEventListener("click", () => orderReview.close());
+  createOrderButton?.addEventListener("click", () => {
+    orderReview.close();
+    orderConfirmation?.showModal();
+  });
 
   const updateInspirationFiles = (input, files = Array.from(input.files ?? [])) => {
     selectedInspirationFiles.set(input, files);
@@ -156,6 +167,31 @@ if (orderForm) {
       .slice(0, 10);
     dateInput.min = localDate;
   };
+
+  const resetOrderForm = () => {
+    orderForm.reset();
+    const cakeCards = [...(cakeList?.querySelectorAll("[data-cake-card]") ?? [])];
+    cakeCards.slice(1).forEach((card) => {
+      card.querySelectorAll("[data-preview-url]").forEach((preview) => {
+        URL.revokeObjectURL(preview.dataset.previewUrl);
+      });
+      card.remove();
+    });
+    nextCakeNumber = 1;
+
+    cakeList?.querySelectorAll("[data-cake-card]").forEach((card) => {
+      const input = card.querySelector("[data-inspiration]");
+      if (input instanceof HTMLInputElement) {
+        selectedInspirationFiles.delete(input);
+        updateInspirationFiles(input, []);
+      }
+      updateTieredOptions(card);
+      updateCakeMessageField(card);
+    });
+    updateDeliveryAddress();
+  };
+
+  orderConfirmation?.addEventListener("close", resetOrderForm);
 
   orderForm.addEventListener("change", (event) => {
     const target = event.target;
@@ -272,39 +308,7 @@ if (orderForm) {
   orderForm.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!orderForm.reportValidity()) return;
-
-    const readableNames = {
-      meno: "Krstné meno",
-      priezvisko: "Priezvisko",
-      email: "E-mail",
-      telefon: "Telefón",
-      datum: "Dátum",
-      prevzatie: "Spôsob prevzatia",
-      ulica: "Ulica a číslo domu",
-      mesto: "Mesto",
-      psc: "PSČ",
-      "poznamka-dovoz": "Poznámka pre kuriéra"
-    };
-    const lines = [...new FormData(orderForm)].flatMap(([name, value]) => {
-      if (value instanceof File) {
-        return value.name ? [`Fotografia inšpirácie: ${value.name} (priložte ju k e-mailu)`] : [];
-      }
-      if (!value) return [];
-
-      const cakeField = name.match(/^cakes\[(\d+)\]\[(.+?)\](?:\[\])?$/);
-      const label = readableNames[name] || (cakeField
-        ? `Torta ${Number(cakeField[1]) + 1} – ${cakeField[2].replaceAll("-", " ")}`
-        : name);
-      return [`${label}: ${value}`];
-    });
-
-    if (orderStatus) {
-      orderStatus.textContent = "Otvorí sa e-mailová aplikácia s pripravenou objednávkou. Skontrolujte údaje a e-mail odošlite; vybrané fotografie priložte k správe.";
-    }
-
-    const subject = encodeURIComponent("Objednávka torty na mieru");
-    const body = encodeURIComponent(lines.join("\n"));
-    window.location.href = `mailto:info@mnamtorty.sk?subject=${subject}&body=${body}`;
+    orderReview?.showModal();
   });
 
   orderForm.querySelectorAll("[data-cake-card]").forEach((card) => {
