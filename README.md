@@ -1,26 +1,62 @@
-# Moje portfólio — začiatok 👋
+# MŇAM – Vintage torty 🎂
 
-Vitaj! Toto je tvoj štartový projekt pre predmet **Návrh a tvorba webových stránok**. Máš tu pripravené všetko, čo potrebuješ — nič neinštaluješ.
 
-## Ako začať
 
-1. **Spusti si prostredie.** Ak čítaš toto priamo na GitHube, klikni zelené tlačidlo **`< > Code`** → záložka **Codespaces** → **Create codespace on main**. Po chvíli sa otvorí VS Code v prehliadači.
-2. **Otvor AI asistenta.** Vpravo klikni na ikonu **Copilot Chat** — sem budeš písať, čo chceš vytvoriť.
-3. **Pozri si svoj web.** Klikni pravým tlačidlom na súbor `index.html` → **Show Preview** (alebo *Open with Live Preview*). Otvorí sa živý náhľad, ktorý sa sám obnovuje.
-4. **Postupuj podľa predmetu** — začni **Blokom 6**.
+Responzívny web pre fiktívnu domácu cukráreň **MŇAM –
+Vintage torty** (Prešov), vytvorený ako semestrálna práca z predmetu *Návrh a
+tvorba webových stránok* (UNIZA, FPEDAS).
 
-## Čo tu nájdeš
 
-| Súbor / priečinok | Na čo je |
-| ----------------- | -------- |
-| `index.html` | Tvoja hlavná stránka — jej **obsah** (zatiaľ len úvodná — čoskoro ju nahradíš svojím portfóliom). |
-| `styles.css` | **Vzhľad** stránky — farby, písmo, rozloženie (vrstva CSS). |
-| `docs/` | Sem sa uloží tvoj **style guide** (dizajnová referencia z Bloku 6) a neskôr tvoj **design brief** (`zadanie-webu.md`, Blok 11). |
-| `img/` | Sem si budeš dávať **obrázky a fotky** (napr. do portfólia v Bloku 7). |
-| `.gitignore` | Hovorí gitu, čo sa **nikdy** nesmie zverejniť — napríklad súbor `.env` s tajnými kľúčmi. |
 
-> **Poznámka:** Nemusíš rozumieť každému súboru. Dôležité je vedieť, že **`index.html` je tvoja stránka** a **do `img/` patria obrázky**. Zvyšok za teba spraví AI.
+🔗 **Živá ukážka:** [**https://ketrin123.github.io/Kendrova-web/**](https://ketrin123.github.io/Kendrova-web/)
 
-## Dôležité o bezpečnosti
 
-Tento projekt bude časom **verejný** (aby si web mohol dať online). Preto sem **nikdy nedávaj skutočné heslá ani platobné kľúče**. V kurze používame len bezcenné cvičné kľúče — viac v znalostnej báze *Bezpečnosť kľúčov*.
+
+## 📄 Stránky
+
+* `index.html` — úvodná stránka, ponuka, portfólio a stručné
+informácie o cukrárni.
+
+* `ponuka.html` — druhy tvarov, korpusov, plniek, ovocia a
+zdobení.
+
+* `cennik.html` — orientačný cenník produktov.
+
+* `formular.html` — formulár na vytvorenie objednávky torty.
+
+* `kontakt.html` — kontaktné údaje, otváracie hodiny a
+sociálne siete.
+
+
+
+## ✨ Hlavné funkcie
+
+* **Oddelená ponuka a cenník:** Rýchla orientácia v
+príchutiach, intoleranciách a orientačných cenách.
+
+* **Mini galéria:** Posúvacia ukážka tort priamo na úvodnej
+stránke.
+
+* **Interaktívny objednávkový formulár:** Výber príchutí pre
+jednotlivé poschodia, pridanie viacerých tort, rozbalenie adresy pri dovoze,
+nahranie viacerých fotiek s náhľadom a potvrdenie cez modálne okná.
+
+
+
+## 🎨 Farby
+
+`#F5BABA` (ružová) · `#570301` (bordová) · `#EFE1DC`
+(krémová) · `#FFFFFF` (biela)
+
+
+
+## 🛠️ Použité nástroje
+
+* **UX a prototypovanie:** Axure RP (card sorting, guerilla
+testovanie)
+
+* **Vývoj:** HTML, CSS, JavaScript + AI asistent Copilot
+
+
+
+**Autorka:** Katarína Kendrová (2026)
