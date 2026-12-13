@@ -1195,6 +1195,26 @@ input:focus-visible {
   resize: vertical;
 }
 
+.form-field-error {
+  min-height: 0;
+  color: #a12b26;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.form-field-error[hidden] {
+  display: none;
+}
+
+.form-field.is-invalid input,
+.form-field.is-invalid select,
+.form-field.is-invalid textarea {
+  border-color: #a12b26;
+  background: #fff8f7;
+  box-shadow: 0 0 0 1px #a12b26;
+}
+
 .form-field input:focus-visible,
 .form-field select:focus-visible,
 .form-field textarea:focus-visible,

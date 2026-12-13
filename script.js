@@ -71,7 +71,140 @@ if (orderForm) {
   const editOrderButton = orderReview?.querySelector("[data-edit-order]");
   const closeOrderConfirmation = orderConfirmation?.querySelector("[data-close-order-confirmation]");
   const selectedInspirationFiles = new WeakMap();
+  const validatedFields = new WeakMap();
+  const touchedFields = new WeakSet();
   let nextCakeNumber = cakeList?.children.length ?? 1;
+
+  const getFieldErrorElement = (field) => {
+    const fieldContainer = field.closest(".form-field");
+    if (!fieldContainer) return null;
+
+    let error = fieldContainer.querySelector(":scope > .form-field-error");
+    if (!error) {
+      error = document.createElement("span");
+      error.className = "form-field-error";
+      error.setAttribute("aria-live", "polite");
+      fieldContainer.append(error);
+    }
+    error.id = `${field.name || "field"}-error`;
+    field.setAttribute("aria-describedby", error.id);
+    return error;
+  };
+
+  const getFieldErrorMessage = (field) => {
+    const value = field.value?.trim();
+
+    if (field.disabled) return "";
+    if (field.validity.valueMissing) {
+      if (field.type === "email") return "Zadajte e-mailovú adresu.";
+      if (field.name === "datum") return "Vyberte dátum vyzdvihnutia alebo doručenia.";
+      if (field.name === "telefon") return "Zadajte telefónne číslo.";
+      if (field.name === "psc") return "Zadajte PSČ.";
+      if (field.name === "ulica") return "Zadajte ulicu a číslo domu.";
+      if (field.name === "mesto") return "Zadajte mesto.";
+      if (field.name?.endsWith("[pocet]")) return "Zadajte počet kusov.";
+      if (field.name?.endsWith("[napis]")) return "Zadajte text nápisu na tortu.";
+      return "Toto pole je povinné.";
+    }
+    if (field.validity.typeMismatch) {
+      if (field.type === "email") return "Zadajte platný e-mail, napríklad meno@firma.sk.";
+    }
+    if (field.validity.rangeUnderflow) return "Počet kusov musí byť aspoň 1.";
+    if (field.validity.stepMismatch) return "Počet kusov musí byť celé číslo.";
+    if (field.validity.tooShort) return "Pole musí obsahovať aspoň 2 znaky.";
+
+    if (field.name === "meno" || field.name === "priezvisko") {
+      if (value.length < 2) return "Zadajte aspoň 2 znaky.";
+      if (/\d/.test(value)) return "Meno ani priezvisko nesmie obsahovať číslice.";
+    }
+    if (field.name === "telefon") {
+      const digitsOnly = value.replace(/[\s()-]/g, "");
+      if (!/^(?:\+421|00421|0)\d{9}$/.test(digitsOnly)) {
+        return "Zadajte platné slovenské číslo, napr. +421 912 345 678.";
+      }
+    }
+    if (field.name === "psc" && !/^\d{3}\s?\d{2}$/.test(value)) {
+      return "Zadajte PSČ vo formáte 080 01.";
+    }
+    if (field.name === "datum" && field.min && value < field.min) {
+      return "Zvoľte dnešný dátum alebo dátum v budúcnosti.";
+    }
+    if (field.name?.endsWith("[pocet]") && (!Number.isInteger(Number(value)) || Number(value) < 1)) {
+      return "Zadajte celé číslo väčšie alebo rovné 1.";
+    }
+
+    return "";
+  };
+
+  const validateField = (field, showError = true) => {
+    if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement)) {
+      return true;
+    }
+
+    field.setCustomValidity("");
+    const container = field.closest(".form-field");
+    const error = getFieldErrorElement(field);
+
+    let message = getFieldErrorMessage(field);
+    if (!field.disabled && field.name === "telefon" && field.value.trim() && !message) {
+      const digitsOnly = field.value.trim().replace(/[\s()-]/g, "");
+      if (!/^(?:\+421|00421|0)\d{9}$/.test(digitsOnly)) {
+        message = "Zadajte platné slovenské číslo, napr. +421 912 345 678.";
+      }
+    }
+
+    if (showError && message) {
+      field.setCustomValidity(message);
+    }
+
+    const isInvalid = showError && Boolean(message);
+    container?.classList.toggle("is-invalid", isInvalid);
+    field.setAttribute("aria-invalid", isInvalid ? "true" : "false");
+    if (error) {
+      error.textContent = isInvalid ? message : "";
+      error.hidden = !isInvalid;
+    }
+    return !isInvalid;
+  };
+
+  const setupFieldValidation = (field) => {
+    if (validatedFields.has(field)) return;
+    if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement)) return;
+
+    validatedFields.set(field, true);
+    field.addEventListener("blur", () => {
+      touchedFields.add(field);
+      validateField(field, true);
+    });
+    field.addEventListener("input", () => {
+      if (touchedFields.has(field) || field.hasAttribute("aria-invalid") && field.getAttribute("aria-invalid") === "true") {
+        validateField(field, true);
+      }
+    });
+    field.addEventListener("change", () => {
+      touchedFields.add(field);
+      validateField(field, true);
+    });
+  };
+
+  const setupFormValidation = (root = orderForm) => {
+    root.querySelectorAll("input, select, textarea").forEach(setupFieldValidation);
+  };
+
+  const validateForm = () => {
+    let firstInvalid = null;
+    orderForm.querySelectorAll("input, select, textarea").forEach((field) => {
+      setupFieldValidation(field);
+      touchedFields.add(field);
+      if (!validateField(field, true) && !firstInvalid) firstInvalid = field;
+    });
+    if (firstInvalid) {
+      firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+      firstInvalid.focus({ preventScroll: true });
+      return false;
+    }
+    return true;
+  };
 
   closeOrderConfirmation?.addEventListener("click", () => orderConfirmation.close());
   editOrderButton?.addEventListener("click", () => orderReview.close());
@@ -133,6 +266,7 @@ if (orderForm) {
       input.disabled = !deliverySelected;
       input.required = deliverySelected && ["ulica", "mesto", "psc"].includes(input.name);
     });
+    if (deliverySelected) setupFormValidation(deliveryAddress);
   };
 
   const updateTieredOptions = (card) => {
@@ -154,7 +288,11 @@ if (orderForm) {
     const isEnabled = messageToggle instanceof HTMLInputElement && messageToggle.checked;
 
     if (messageField) messageField.hidden = !isEnabled;
-    if (messageInput) messageInput.disabled = !isEnabled;
+    if (messageInput) {
+      messageInput.disabled = !isEnabled;
+      messageInput.required = isEnabled;
+      if (isEnabled) setupFieldValidation(messageInput);
+    }
   };
 
   const updateDateMinimum = () => {
@@ -170,6 +308,18 @@ if (orderForm) {
 
   const resetOrderForm = () => {
     orderForm.reset();
+    orderForm.querySelectorAll("input, select, textarea").forEach((field) => {
+      field.setCustomValidity("");
+      field.setAttribute("aria-invalid", "false");
+      touchedFields.delete(field);
+      const container = field.closest(".form-field");
+      container?.classList.remove("is-invalid");
+      const error = container?.querySelector(":scope > .form-field-error");
+      if (error) {
+        error.textContent = "";
+        error.hidden = true;
+      }
+    });
     const cakeCards = [...(cakeList?.querySelectorAll("[data-cake-card]") ?? [])];
     cakeCards.slice(1).forEach((card) => {
       card.querySelectorAll("[data-preview-url]").forEach((preview) => {
@@ -300,6 +450,7 @@ if (orderForm) {
       newCard.querySelector("[data-inspiration-list]")?.replaceChildren();
       updateTieredOptions(newCard);
       updateCakeMessageField(newCard);
+      setupFormValidation(newCard);
       cakeList.append(newCard);
       newCard.querySelector("[data-cake-heading]")?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
@@ -307,7 +458,7 @@ if (orderForm) {
 
   orderForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (!orderForm.reportValidity()) return;
+    if (!validateForm()) return;
     orderReview?.showModal();
   });
 
@@ -315,6 +466,7 @@ if (orderForm) {
     updateTieredOptions(card);
     updateCakeMessageField(card);
   });
+  setupFormValidation();
   updateDeliveryAddress();
   updateDateMinimum();
 }

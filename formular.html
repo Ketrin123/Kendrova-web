@@ -43,11 +43,11 @@
           <div class="order-card-content contact-fields">
             <label class="form-field">
               <span>Krstné meno</span>
-              <input type="text" name="meno" autocomplete="given-name" required>
+              <input type="text" name="meno" autocomplete="given-name" minlength="2" required>
             </label>
             <label class="form-field">
               <span>Priezvisko</span>
-              <input type="text" name="priezvisko" autocomplete="family-name" required>
+              <input type="text" name="priezvisko" autocomplete="family-name" minlength="2" required>
             </label>
             <label class="form-field">
               <span>E-mail adresa</span>
@@ -55,7 +55,7 @@
             </label>
             <label class="form-field">
               <span>Tel. číslo</span>
-              <input type="tel" name="telefon" value="+421" autocomplete="tel" required>
+              <input type="tel" name="telefon" value="+421" autocomplete="tel" inputmode="tel" required>
             </label>
           </div>
         </fieldset>
@@ -83,7 +83,7 @@
                 </label>
                 <label class="form-field">
                   <span>PSČ</span>
-                  <input type="text" name="psc" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{3}\s?[0-9]{2}" disabled>
+                  <input type="text" name="psc" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[0-9]{3}\s?[0-9]{2}" disabled>
                 </label>
               </div>
               <label class="form-field">
